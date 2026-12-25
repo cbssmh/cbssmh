@@ -1,6 +1,6 @@
 # Hi, I'm Minhyeok Seo 👋
 
-> **Backend & Platform Engineer focused on building reliable systems across backend engineering, deployment platforms, and cloud operations.**
+> **Cloud & Platform Engineering · Reliable backend systems**
 
 I build and verify reliability across three connected layers:
 
@@ -12,45 +12,44 @@ Backend Reliability
 
 ## Featured Engineering Evidence
 
-### 1. Mini Core Banking v2.2
+### 1. Golden Path Deployment Platform
 
-**Reliable transfer backend** — Java 21, Spring Boot, PostgreSQL, Flyway, Testcontainers, Docker Compose, Prometheus, Grafana
+**Risky Kubernetes settings are rejected with a reason** — kind, Kubernetes, Argo CD, Kustomize
 
-- Explicit transaction boundary
-- Pessimistic locking and deterministic lock ordering
-- Idempotency replay/conflict handling
-- Failed-attempt persistence, audit metadata, request IDs
-- Integration, CI, runtime health, metrics, and dashboard verification
+- For developers deploying to Kubernetes for the first time
+- Admission rules require digest-pinned images, probes, resource limits, and a read-only root filesystem
+- `make demo` sends broken changes and shows them being rejected
+- Runs entirely on a local machine
 
-[Repository](https://github.com/cbssmh/mini-core-banking)
+[Platform](https://github.com/cbssmh/golden-path-deployment-platform) · [GitOps state](https://github.com/cbssmh/golden-path-gitops)
 
-### 2. Golden Path Deployment Platform
+### 2. AI Job Scout
 
-**Reproducible local GitOps foundation** — kind, Kubernetes, Argo CD, App-of-Apps, Kustomize
+**Paste a job posting and see whether language or visa conditions block you** — Python, FastAPI, Azure Container Apps, GitHub Actions
 
-- Pinned cluster, controller, source, and image inputs
-- Annotated release identity and post-tag release ledger
-- Two clean destroy/bootstrap verifications
-- Synced/Healthy reconciliation, digest match, and runtime response
-
-[Repository](https://github.com/cbssmh/golden-path-deployment-platform)
-
-### 3. AI Job Scout: Cloud Operations Edition
-
-**Azure application operations without product changes** — Container Apps, ACR, GitHub OIDC, Key Vault, Managed Identity, RBAC, OpenTelemetry, Application Insights
-
-- Product Freeze: no feature, API, UI, AI, scoring, or database redesign
-- Commit-SHA deployment and runtime verification
-- Deployment/runtime identity separation and Key Vault-backed configuration
-- Request/exception telemetry, correlation, and cost governance
+- Quotes the sentence behind each finding, and says so when it cannot tell
+- Fixed rules instead of an AI model, so the same input gives the same answer
+- Deploys with short-lived OIDC credentials and managed identity
+- Scales to zero when idle
 
 [Repository](https://github.com/cbssmh/ai-job-scout)
 
+### 3. Mini Core Banking
+
+**A transfer API that keeps balances correct and failures traceable** — Java 21, Spring Boot 4, PostgreSQL, Flyway, Testcontainers, Docker Compose, Prometheus, Grafana
+
+- Concurrent requests and retries do not corrupt balances within the tested scenarios
+- Idempotency keys, ordered account locking, and database constraints
+- Request IDs lead from a response to logs and transfer history
+- Metrics and a provisioned Grafana dashboard
+
+[Repository](https://github.com/cbssmh/mini-core-banking)
+
 ## Supporting Evidence
 
-- **[Mini ERP MM](https://github.com/cbssmh/mini-erp-mm)** — compact PR → PO → GR → inventory workflow
-- **[Mudangyi Shuttle Decision System](https://github.com/cbssmh/mudangyi-shuttle-decision-system)** — conservative rule-based backend decision support
-- **[WorldJob Notifier](https://github.com/cbssmh/worldjob-notifier)** — checkpoint-based monitoring and duplicate prevention
+- **[Mini ERP MM](https://github.com/cbssmh/mini-erp-mm)** — PR → PO → GR → inventory workflow with row locking and concurrency tests
+- **[Mudangyi Shuttle Decision System](https://github.com/cbssmh/mudangyi-shuttle-decision-system)** — campus shuttle backend that says so when information is old or missing
+- **[WorldJob Notifier](https://github.com/cbssmh/worldjob-notifier)** — notice monitor with duplicate prevention and failure detection
 - **[Hacker News Reading Decision Engine](https://github.com/cbssmh/Hacker-News-Reading-Decision-Engine)** — failure-aware reading-decision pipeline
 - **[Google Alerts AI Landscape](https://github.com/cbssmh/google-alerts-ai-landscape)** — deterministic selection and validated AI-assisted synthesis
 
@@ -62,9 +61,9 @@ Backend Reliability
 
 | Capability | Evidence |
 |---|---|
-| Transactions · concurrency · idempotency | Mini Core Banking v2.2 |
-| GitOps · immutable inputs · clean rebuilds | Golden Path Deployment Platform |
-| Azure deployment · identity · secrets · telemetry | AI Job Scout: Cloud Operations Edition |
+| GitOps · admission control · immutable images | Golden Path Deployment Platform |
+| Azure deployment · identity · cost control | AI Job Scout |
+| Transactions · concurrency · idempotency | Mini Core Banking |
 | Workflow/state modeling | Mini ERP MM |
 | Stateful automation | WorldJob Notifier |
 | Team integration | Team Gunchi |
