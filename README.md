@@ -70,7 +70,7 @@ Backend Reliability
 
 ## Background
 
-- B.S. Candidate in Computer Science, Gachon University — Expected Feb 2027
+- B.S. Candidate in Computer Engineering, Gachon University — Expected Feb 2027
 - KATUSA / Unit Supply Specialist (92Y), 2022–2024
 - ADsP · TOEIC 845 · OPIc IM2 · TOEIC Speaking IM3/130
 - Based in Seoul, South Korea
