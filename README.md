@@ -19,6 +19,7 @@ Backend Reliability
 - For developers deploying to Kubernetes for the first time
 - Admission rules require digest-pinned images, probes, resource limits, and a read-only root filesystem
 - `make demo` sends broken changes and shows them being rejected
+- A pre-push check (CLI and MCP tool, `check_deployment`) asks the cluster whether a change would be rejected, before you push it
 - Runs entirely on a local machine
 
 [Platform](https://github.com/cbssmh/golden-path-deployment-platform) · [GitOps state](https://github.com/cbssmh/golden-path-gitops)
